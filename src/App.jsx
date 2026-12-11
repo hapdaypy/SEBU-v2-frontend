@@ -2,6 +2,9 @@ import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import HomePage from "./pages/Home";
 import SearchPage from "./pages/Search";
+import LabChatPage from "./features/labchat/LabChatPage";
+import { labChatEnabled } from "./features/labchat/LabChatLink";
+import LabChatLauncher from "./features/labchat/LabChatLauncher";
 import CollegeView from "./pages/CollegeView";
 import LoginPage from "./pages/Login";
 import MyPage from "./pages/MyPage";
@@ -19,6 +22,9 @@ import NotFoundPage from "./pages/NotFound";
 import ScrollToTop from "./components/common/ScrollToTop";
 import ScrollToTopButton from "./components/common/ScrollToTopButton";
 import FetchingIndicator from "./components/common/FetchingIndicator";
+import NewsList from "./features/news/NewsList";
+import NewsDetail from "./features/news/NewsDetail";
+import { newsEnabled } from "./features/news/newsApi";
 
 // 개인정보 처리방침·이용약관은 마크다운 렌더러를 쓰는 무거운 페이지라서, 열 때만 불러온다.
 const PrivacyPage = lazy(() => import("./pages/Privacy"));
@@ -33,9 +39,13 @@ function App() {
       <RateLimitToast />
       <FetchingIndicator />
       <ScrollToTopButton />
+      <LabChatLauncher />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        {newsEnabled && <Route path="/news" element={<NewsList />} />}
+        {newsEnabled && <Route path="/news/:articleId" element={<NewsDetail />} />}
         <Route path="/search" element={<SearchPage />} />
+        {labChatEnabled && <Route path="/lab-chat" element={<LabChatPage />} />}
         <Route path="/colleges" element={<CollegeView />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/mypage" element={<MyPage />} />

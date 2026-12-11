@@ -6,18 +6,16 @@ import ProfileHeader from "../../features/mypage/components/ProfileHeader";
 import ProfileModal from "../../features/mypage/components/ProfileModal";
 import SummaryCards from "../../features/mypage/components/SummaryCards";
 import BookmarkedLabs from "../../features/mypage/components/BookmarkedLabs";
+import LaboratoryRecommendation from "../../features/mypage/components/LaboratoryRecommendation";
 import { useMyPage } from "../../features/mypage/hooks/useMyPage";
 import { useProfileForm } from "../../features/mypage/hooks/useProfileForm";
 import { useAuthStore } from "../../store/authStore";
 import { deleteAccount } from "../../features/mypage/api/mypageApi";
 import { addLabBookmark } from "../../api/bookmarkApi";
 import { queryClient } from "../../api/queryClient";
-import {
-  updateLabBookmarkCache,
-  LABORATORIES_KEY,
-} from "../../api/queries/laboratories";
+import { updateLabBookmarkCache } from "../../api/queries/laboratories";
 
-function MyPage() {
+function SessionMyPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const updateUser = useAuthStore((state) => state.updateUser);
@@ -181,6 +179,14 @@ function MyPage() {
           onUndo={handleUndo}
         />
 
+        {import.meta.env.MODE === "ai-local" && (
+          <LaboratoryRecommendation
+            key={profile.nickname}
+            preference={data.laboratoryPreference}
+            recommendation={data.laboratoryRecommendation}
+          />
+        )}
+
         {/* 회원 탈퇴 버튼 */}
         <div className="mt-8 pt-6 border-t border-gray-200 flex justify-end">
           <button
@@ -280,4 +286,7 @@ function MyPage() {
   );
 }
 
-export default MyPage;
+export default function MyPage() {
+  const session = useAuthStore((state) => state.session);
+  return <SessionMyPage key={session} />;
+}
